@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Nilai</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#f7f2e7; padding:40px; }
+.container { max-width:600px; margin:auto; background:#fff8f0; padding:30px; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+h3 { text-align:center; margin-bottom:25px; color:#2b2b2b; }
+
+form label { display:block; margin-bottom:5px; font-weight:600; color:#2b2b2b; }
+form input[type="text"], form input[type="number"], form select {
+  width:100%; padding:10px 12px; margin-bottom:15px; border:1px solid #ccc; border-radius:10px; font-size:14px; transition:0.3s;
+}
+form input[type="text"]:focus, form input[type="number"]:focus, form select:focus { border-color:#2b2b2b; outline:none; box-shadow:0 0 6px rgba(43,43,43,0.2);}
+form input[readonly] { background:#e0dfd6; cursor:not-allowed; }
+
+.btn { padding:10px 22px; border:none; border-radius:10px; background:#2b2b2b; color:#fff8f0; font-weight:600; cursor:pointer; transition:0.3s; margin-right:10px; }
+.btn:hover { background:#1a1a1a; }
+.cancel-btn { padding:10px 22px; border-radius:10px; background:#aaa; color:#fff8f0; text-decoration:none; transition:0.3s; }
+.cancel-btn:hover { background:#888; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h3>Edit Nilai</h3>
+
+<form method="post">
+  
+  <label>Nama Siswa</label>
+  <input type="text" value="{{ nilai.nama_siswa }}" readonly>
+
+  <input type="hidden" name="nis" value="{{ nilai.nis }}">
+
+  <label>Mata Pelajaran</label>
+  <select name="id_mapel" required>
+    {% for m in mapel %}
+    <option value="{{ m.id_mapel }}" {% if nilai.id_mapel==m.id_mapel %}selected{% endif %}>{{ m.nama_mapel }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Nilai Tugas</label>
+  <input type="number" name="nilai_tugas" value="{{ nilai.nilai_tugas }}" required>
+
+  <label>Nilai UTS</label>
+  <input type="number" name="nilai_uts" value="{{ nilai.nilai_uts }}" required>
+
+  <label>Nilai UAS</label>
+  <input type="number" name="nilai_uas" value="{{ nilai.nilai_uas }}" required>
+
+  <label>Semester</label>
+  <input type="text" name="semester" value="{{ nilai.semester }}" required>
+
+  <label>Tahun Ajaran</label>
+  <input type="text" name="tahun_ajaran" value="{{ nilai.tahun_ajaran }}" required>
+
+  <label>Deskripsi</label>
+  <input type="text" name="deskripsi" value="{{ nilai.deskripsi }}" required>
+
+  <div style="margin-top:10px;">
+    <button type="submit" class="btn">Update</button>
+    <a href="{{ url_for('index') }}" class="cancel-btn">Batal</a>
+  </div>
+
+</form>
+</div>
+
+</body>
+</html>

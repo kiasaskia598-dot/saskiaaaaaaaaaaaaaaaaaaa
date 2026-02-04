@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Preview Rapor</title>
+    <style>
+        body { font-family:"Times New Roman", serif; margin: 40px; }
+        h2, h3 { text-align: center; margin-bottom: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        table, th, td { border: 1px solid #000; }
+        th, td { padding: 8px; text-align: center; }
+        th { background-color: #eaeaea; }
+        .ttd { margin-top: 60px; width: 100%; text-align: right; font-size: 14px; }
+        .ttd p { margin-bottom: 70px; }
+        button { padding: 8px 18px; font-size: 14px; cursor: pointer; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<button onclick="window.location.href='{{ url_for('cetak_rapor', nis=siswa.nis) }}'">Cetak Rapor</button>
+
+<h2>RAPOR PESERTA DIDIK</h2>
+<h3>Tahun Ajaran {{ siswa.tahun_ajaran }}</h3>
+
+<table>
+    <tr>
+        <td><strong>NIS</strong></td><td>{{ siswa.nis }}</td>
+        <td><strong>Semester</strong></td><td>{{ siswa.semester }}</td>
+    </tr>
+    <tr>
+        <td><strong>Nama</strong></td><td>{{ siswa.nama_siswa }}</td>
+        <td><strong>Kelas</strong></td><td>{{ siswa.nama_kelas }}</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>No</th>
+        <th>Mata Pelajaran</th>
+        <th>Tugas</th>
+        <th>UTS</th>
+        <th>UAS</th>
+        <th>Nilai Akhir</th>
+        <th>Deskripsi</th>
+    </tr>
+    {% for n in nilai %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ n.nama_mapel }}</td>
+        <td>{{ n.nilai_tugas }}</td>
+        <td>{{ n.nilai_uts }}</td>
+        <td>{{ n.nilai_uas }}</td>
+        <td>{{ n.nilai_akhir }}</td>
+        <td>{{ n.deskripsi }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="ttd">
+    <p>Wali Kelas</p>
+    <strong>________________________</strong>
+</div>
+
+</body>
+</html>

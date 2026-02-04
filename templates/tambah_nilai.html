@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tambah Nilai</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { background:#f7f2e7; padding:40px; }
+
+  .container { max-width:600px; margin:auto; background:#fff8f0; padding:30px; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+  h3 { text-align:center; margin-bottom:25px; color:#2b2b2b; }
+
+  form label { display:block; margin-bottom:5px; font-weight:600; color:#2b2b2b; }
+  form input[type="text"], form input[type="number"], form select {
+    width:100%; padding:10px 12px; margin-bottom:15px; border-radius:10px; border:1px solid #ccc; font-size:14px; background:#fff;
+    transition:0.3s;
+  }
+  form input:focus, form select:focus { border-color:#2b2b2b; box-shadow:0 0 5px rgba(43,43,43,0.2); outline:none; }
+
+  .btn { display:inline-block; padding:10px 20px; border:none; border-radius:10px; background:#2b2b2b; color:#fff8f0; font-weight:600; cursor:pointer; transition:0.3s; text-decoration:none; margin-right:10px; }
+  .btn:hover { background:#1a1a1a; }
+
+  .cancel-btn { background:#aaa; }
+  .cancel-btn:hover { background:#888; }
+
+  @media screen and (max-width:640px) { .container { padding:20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<h3>Tambah Nilai</h3>
+<form method="post">
+  <label>Siswa</label>
+  <select name="nis" required>
+    {% for s in siswa %}
+      <option value="{{ s.nis }}">{{ s.nis }} - {{ s.nama_siswa }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Mata Pelajaran</label>
+  <select name="id_mapel" required>
+    {% for m in mapel %}
+      <option value="{{ m.id_mapel }}">{{ m.nama_mapel }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Nilai Tugas</label>
+  <input type="number" name="nilai_tugas" required>
+
+  <label>Nilai UTS</label>
+  <input type="number" name="nilai_uts" required>
+
+  <label>Nilai UAS</label>
+  <input type="number" name="nilai_uas" required>
+
+  <label>Semester</label>
+  <input type="text" name="semester" required>
+
+  <label>Tahun Ajaran</label>
+  <input type="text" name="tahun_ajaran" required placeholder="2024/2025">
+
+  <label>Deskripsi</label>
+  <input type="text" name="deskripsi" required>
+
+  <div style="margin-top:10px;">
+    <button type="submit" class="btn">Simpan</button>
+    <a href="{{ url_for('index') }}" class="btn cancel-btn">Batal</a>
+  </div>
+</form>
+</div>
+</body>
+</html>
